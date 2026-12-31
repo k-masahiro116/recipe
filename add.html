@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>レシピを登録 | レシピ帖</title>
+<meta name="description" content="レシピの登録">
+<link rel="icon" href="assets/images/icon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="module" src="assets/js/add.js"></script>
+<script type="module" src="assets/js/chat.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="index.html">レシピ帖</a><nav><a href="index.html">一覧</a><a href="add.html">登録</a></nav></header>
+<main>
+<h1>レシピを登録</h1>
+<p>登録したレシピはこのブラウザに保存され、一覧と検索にすぐ表示されます。</p>
+<ul id="errors" class="notice errors" role="alert" tabindex="-1" hidden></ul>
+<form id="recipe-form" class="editor" novalidate>
+  <label class="full">料理名<input name="title"></label>
+  <label class="full">説明(任意)<input name="description"></label>
+  <label>カテゴリ<select name="category"></select></label>
+  <label>難易度<select name="difficulty"></select></label>
+  <label>調理時間(分)<input name="time" type="number" min="1" inputmode="numeric"></label>
+  <label>何人分<input name="servings" type="number" min="1" max="20" value="2" inputmode="numeric"></label>
+  <fieldset class="full"><legend>材料</legend>
+    <p class="hint">分量は「200g」「大さじ1と1/2」「適量」のように入力します。数字は人数に合わせて計算されます。</p>
+    <ul id="ingredient-rows"></ul>
+    <button type="button" id="add-row" class="quiet">材料を追加</button>
+  </fieldset>
+  <label class="full">作り方(1行に1手順)<textarea name="steps" rows="7"></textarea></label>
+  <label class="full">タグ(任意、「、」区切り)<input name="tags" placeholder="煮物、作り置き"></label>
+  <label class="full">URL用の名前(任意、半角英数字とハイフン)<input name="slug" placeholder="tomato-curry" autocapitalize="off" spellcheck="false"></label>
+  <div class="full"><button type="submit">保存する</button></div>
+</form>
+<section class="publish"><h2>サイトに公開する</h2>
+<p>ほかの人にも見せるには、書き出したファイルでリポジトリの <code>data/recipes.json</code> を置き換え、<code>npm run build</code> を実行してからプッシュします。</p>
+<button type="button" id="export" class="quiet">recipes.jsonを書き出す</button></section>
+</main>
+</body>
+</html>

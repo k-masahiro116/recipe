@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>レシピ帖</title>
+<meta name="description" content="料理名や家にある具材から探せるレシピ集。人数に合わせて分量も変わります。">
+<link rel="icon" href="assets/images/icon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="module" src="assets/js/main.js"></script>
+<script type="module" src="assets/js/chat.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="index.html">レシピ帖</a><nav><a href="index.html">一覧</a><a href="add.html">登録</a></nav></header>
+<main>
+<h1>今日は何を作る？</h1>
+<form id="search" class="search" role="search">
+  <label class="wide">キーワード<input type="search" name="q" placeholder="料理名、具材、タグ" autocomplete="off"></label>
+  <div class="wide field"><label for="ingredient">使いたい具材</label>
+    <div class="with-button"><input id="ingredient" name="ingredient" list="ingredient-names" placeholder="卵、玉ねぎ" autocomplete="off"><button type="submit">追加</button></div>
+    <datalist id="ingredient-names"></datalist>
+  </div>
+  <label>カテゴリ<select name="category"><option value="">すべて</option></select></label>
+  <label>調理時間<select name="time"><option value="">すべて</option><option value="15">15分以内</option><option value="30">30分以内</option><option value="60">60分以内</option></select></label>
+  <label>難易度<select name="difficulty"><option value="">すべて</option></select></label>
+</form>
+<ul id="picked" class="picked" aria-label="選んだ具材"></ul>
+<div class="result-head"><p id="count" role="status"></p><button type="button" id="clear" class="quiet" hidden>条件をすべて消す</button></div>
+<p id="load-error" class="notice" hidden>公開レシピを読み込めませんでした。通信を確認して、ページを再読み込みしてください。</p>
+<p id="empty" class="notice" hidden>条件に合うレシピがありません。具材や条件を減らしてみてください。</p>
+<ul id="results" class="cards"></ul>
+<noscript><p class="notice">一覧と検索にはJavaScriptが必要です。</p></noscript>
+</main>
+</body>
+</html>
