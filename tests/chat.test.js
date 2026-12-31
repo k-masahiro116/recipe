@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { QUICK, answer } from "../assets/js/chat-answer.js";
 
-const recipes = JSON.parse(await readFile(new URL("../data/recipes.json", import.meta.url), "utf8"));
+const recipes = JSON.parse(await readFile(new URL("./fixtures/recipes.json", import.meta.url), "utf8"));
 const ask = (q, options) => answer(q, recipes, options);
 const ids = (q, options) => ask(q, options).links.map((link) => link.recipe).filter(Boolean).sort();
 const text = (q, options) => ask(q, options).lines.join("\n");

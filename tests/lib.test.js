@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { scaleQuantity, searchRecipes, validateRecipe } from "../assets/js/lib.js";
 
-const recipes = JSON.parse(await readFile(new URL("../data/recipes.json", import.meta.url), "utf8"));
+const recipes = JSON.parse(await readFile(new URL("./fixtures/recipes.json", import.meta.url), "utf8"));
 const ids = (filters) => searchRecipes(recipes, filters).map((recipe) => recipe.id).sort();
 
 test("人数に合わせて分量を計算する", () => {
@@ -33,7 +33,8 @@ test("キーワードと絞り込みを組み合わせる", () => {
   assert.deepEqual(ids({ q: "存在しない料理" }), []);
 });
 
-test("登録済みレシピはすべて正しく、不備は検出する", () => {
-  for (const recipe of recipes) assert.deepEqual(validateRecipe(recipe), [], recipe.id);
+test("登録済みレシピはすべて正しく、不備は検出する", async () => {
+  const published = JSON.parse(await readFile(new URL("../data/recipes.json", import.meta.url), "utf8"));
+  for (const recipe of published) assert.deepEqual(validateRecipe(recipe), [], recipe.id);
   assert.ok(validateRecipe({ id: "../x" }).length > 5);
 });
